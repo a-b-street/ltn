@@ -1,7 +1,7 @@
 <script lang="ts">
+  import { downloadGeneratedFile } from "abstreet-svelte-utils";
   import type { FeatureCollection } from "geojson";
   import { Copy, FileDown, FolderOpen } from "lucide-svelte";
-  import { downloadGeneratedFile } from "svelte-utils";
   import { downloadProject, HelpButton, Link } from "../common";
   import { type ProjectID } from "../common/ProjectStorage";
   import {

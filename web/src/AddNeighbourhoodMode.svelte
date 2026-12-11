@@ -1,4 +1,7 @@
 <script lang="ts">
+  import { downloadGeneratedFile } from "abstreet-svelte-utils";
+  import { emptyGeojson } from "abstreet-svelte-utils/map";
+  import { SplitComponent } from "abstreet-svelte-utils/top_bar_layout";
   import type { Feature, FeatureCollection, Polygon } from "geojson";
   import { Pencil, Pointer, Trash2 } from "lucide-svelte";
   import type { DataDrivenPropertyValueSpecification } from "maplibre-gl";
@@ -11,9 +14,6 @@
     Popup,
     type LayerClickInfo,
   } from "svelte-maplibre";
-  import { downloadGeneratedFile } from "svelte-utils";
-  import { emptyGeojson } from "svelte-utils/map";
-  import { SplitComponent } from "svelte-utils/top_bar_layout";
   import BackButton from "./BackButton.svelte";
   import {
     layerId,

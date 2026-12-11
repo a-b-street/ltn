@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-08-30T11:22:11.838Z\n"
-"PO-Revision-Date: 2025-10-13T14:55:28.463Z\n"
+"PO-Revision-Date: 2026-12-11T16:53:36.985Z\n"
 "Last-Translator: \n"
 "Language: en\n"
 "Language-Team: \n"
@@ -2114,72 +2114,9 @@ msgstr "Multiple proposals"
 msgid "Appendix"
 msgstr "Appendix"
 
-#: src/user_guide/Page.svelte
-msgid "Changelog"
-msgstr "Changelog"
-
-#: src/user_guide/Page.svelte
-msgid "As this tool is updated, major changes will be described here. See <0>Github</0> for detailed changes."
-msgstr "As this tool is updated, major changes will be described here. See <0>Github</0> for detailed changes."
-
-#: src/user_guide/Page.svelte
-msgid "v1, 4 June 2025 - first main release"
-msgstr "v1, 4 June 2025 - first main release"
-
-#: src/user_guide/Page.svelte
-msgid "12 June 2025 - detecting more shortcuts (see <0>details</0>) and more conveniently reclassify main roads along a route (see <1>details</1>)"
-msgstr "12 June 2025 - detecting more shortcuts (see <0>details</0>) and more conveniently reclassify main roads along a route (see <1>details</1>)"
-
-#: src/user_guide/Page.svelte
-msgid "16 June 2025 - show a neighbourhood before any edits (see <0>details</0>)"
-msgstr "16 June 2025 - show a neighbourhood before any edits (see <0>details</0>)"
-
-#: src/user_guide/Page.svelte
-msgid "30 June 2025 - copy and switch projects quickly (see <0>details</0>)"
-msgstr "30 June 2025 - copy and switch projects quickly (see <0>details</0>)"
-
-#: src/user_guide/Page.svelte
-msgid "6 July 2025 - improve styling for pedestrianized areas (see <0>details</0>)"
-msgstr "6 July 2025 - improve styling for pedestrianized areas (see <0>details</0>)"
-
-#: src/user_guide/Page.svelte
-msgid "Credits"
-msgstr "Credits"
-
-#: src/user_guide/Page.svelte
-msgid "Table of Contents"
-msgstr "Table of Contents"
-
-#: src/common/draw_area/AreaControls.svelte
-msgid "Polygon"
-msgstr "Polygon"
-
-#: src/common/draw_area/AreaControls.svelte
-msgid "Click the map to add three points. Then adjust the points or add more."
-msgstr "Click the map to add three points. Then adjust the points or add more."
-
-#: src/common/draw_area/AreaControls.svelte
-msgid "<0/> Snap boundary to roads"
-msgstr "<0/> Snap boundary to roads"
-
-#: src/common/draw_area/AreaControls.svelte
-msgid "Undo"
-msgstr "Undo"
-
-#. placeholder {0}: undoStates.length
-#: src/common/draw_area/AreaControls.svelte
-msgid "Undo ({0})"
-msgstr "Undo ({0})"
-
-#: src/common/draw_area/AreaControls.svelte
-msgid "<0>Click</0> to toggle snapping"
-msgstr "<0>Click</0> to toggle snapping"
-
-#~ msgid "{0} shortcuts through {1} ({2} mph)"
-#~ msgstr "{0} shortcuts through {1} ({2} mph)"
-
-#~ msgid "Main road: {0} ({1} mph)"
-#~ msgstr "Main road: {0} ({1} mph)"
+#: src/AddNeighbourhoodMode.svelte
+msgid "Empty so far. Click a coloured area to get started."
+msgstr "Empty so far. Click a coloured area to get started."
 
 #: src/edit/FreehandLine.svelte
 msgid "Feature"
@@ -2372,6 +2309,10 @@ msgid "<0/> Show entries into cells<1>2</1>"
 msgstr "<0/> Show entries into cells<1>2</1>"
 
 #: src/edit/NeighbourhoodMode.svelte
+msgid "<0/> Hide small cells<1>3</1>"
+msgstr "<0/> Hide small cells<1>3</1>"
+
+#: src/edit/NeighbourhoodMode.svelte
 msgid "<0/> Road thickness depends on shortcuts<1>1</1>"
 msgstr "<0/> Road thickness depends on shortcuts<1>1</1>"
 
@@ -2391,12 +2332,34 @@ msgstr "Cell"
 msgid "Edits (either filter or direction)"
 msgstr "Edits (either filter or direction)"
 
-#~ msgid "Speed limit"
-#~ msgstr "Speed limit"
+#. placeholder {0}: $useMetricUnits ? "km/h" : "mph"
+#: src/edit/NeighbourhoodMode.svelte
+msgid "Speed limit ({0})"
+msgstr "Speed limit ({0})"
 
 #: src/edit/NeighbourhoodMode.svelte
 msgid "Neighbourhood stats"
 msgstr "Neighbourhood stats"
+
+#. placeholder {0}: props.shortcuts
+#. placeholder {1}: props.name ?? "unnamed road"
+#. placeholder {2}: printSpeed(props.speed_mph)
+#. placeholder {0}: props.shortcuts
+#. placeholder {1}: props.name ?? "unnamed road"
+#. placeholder {2}: printSpeed(props.speed_mph)
+#: src/edit/NeighbourhoodMode.svelte
+#: src/edit/ShowBeforeEdits.svelte
+msgid "{0} shortcuts through {1} ({2})"
+msgstr "{0} shortcuts through {1} ({2})"
+
+#. placeholder {0}: props.name ?? "unnamed road"
+#. placeholder {1}: printSpeed(props.speed_mph)
+#. placeholder {0}: props.name ?? "unnamed road"
+#. placeholder {1}: printSpeed(props.speed_mph)
+#: src/edit/NeighbourhoodMode.svelte
+#: src/edit/ShowBeforeEdits.svelte
+msgid "Main road: {0} ({1})"
+msgstr "Main road: {0} ({1})"
 
 #: src/edit/NeighbourhoodMode.svelte
 msgid "<0/> Click to add modal filter"
@@ -2432,11 +2395,34 @@ msgstr "Add turn restriction"
 msgid "<0/> Create a turn restriction from {0} to {1}"
 msgstr "<0/> Create a turn restriction from {0} to {1}"
 
-#~ msgid "Language <0><0>English</0> <1>Français</1> <2>Magyar</2></0>"
-#~ msgstr "Language <0><0>English</0> <1>Français</1> <2>Magyar</2></0>"
+#: src/common/draw_area/AreaControls.svelte
+msgid "Polygon"
+msgstr "Polygon"
 
-#~ msgid "<0/> Language <1><0>English</0> <1>Français</1> <2>Magyar</2></1>"
-#~ msgstr "<0/> Language <1><0>English</0> <1>Français</1> <2>Magyar</2></1>"
+#: src/common/draw_area/AreaControls.svelte
+msgid "Click the map to add three points. Then adjust the points or add more."
+msgstr "Click the map to add three points. Then adjust the points or add more."
+
+#: src/common/draw_area/AreaControls.svelte
+msgid "<0/> Snap boundary to roads"
+msgstr "<0/> Snap boundary to roads"
+
+#: src/common/draw_area/AreaControls.svelte
+msgid "Undo"
+msgstr "Undo"
+
+#. placeholder {0}: undoStates.length
+#: src/common/draw_area/AreaControls.svelte
+msgid "Undo ({0})"
+msgstr "Undo ({0})"
+
+#: src/common/draw_area/AreaControls.svelte
+msgid "<0>Click</0> to toggle snapping"
+msgstr "<0>Click</0> to toggle snapping"
+
+#: src/title/NewProjectMode.svelte
+msgid "Loading from a file isn't supported yet; import from Overpass instead"
+msgstr "Loading from a file isn't supported yet; import from Overpass instead"
 
 #: src/user_guide/Page.svelte
 msgid ""
@@ -2928,37 +2914,69 @@ msgstr ""
 "proposal will be in its own project. From the main screen, you can\n"
 "quickly copy a project and switch between projects."
 
-#~ msgid "Measurement units"
-#~ msgstr "Measurement units"
+#: src/user_guide/Page.svelte
+msgid "Changelog"
+msgstr "Changelog"
+
+#: src/user_guide/Page.svelte
+msgid "As this tool is updated, major changes will be described here. See <0>Github</0> for detailed changes."
+msgstr "As this tool is updated, major changes will be described here. See <0>Github</0> for detailed changes."
+
+#: src/user_guide/Page.svelte
+msgid "v1, 4 June 2025 - first main release"
+msgstr "v1, 4 June 2025 - first main release"
+
+#: src/user_guide/Page.svelte
+msgid "12 June 2025 - detecting more shortcuts (see <0>details</0>) and more conveniently reclassify main roads along a route (see <1>details</1>)"
+msgstr "12 June 2025 - detecting more shortcuts (see <0>details</0>) and more conveniently reclassify main roads along a route (see <1>details</1>)"
+
+#: src/user_guide/Page.svelte
+msgid "16 June 2025 - show a neighbourhood before any edits (see <0>details</0>)"
+msgstr "16 June 2025 - show a neighbourhood before any edits (see <0>details</0>)"
+
+#: src/user_guide/Page.svelte
+msgid "30 June 2025 - copy and switch projects quickly (see <0>details</0>)"
+msgstr "30 June 2025 - copy and switch projects quickly (see <0>details</0>)"
+
+#: src/user_guide/Page.svelte
+msgid "6 July 2025 - improve styling for pedestrianized areas (see <0>details</0>)"
+msgstr "6 July 2025 - improve styling for pedestrianized areas (see <0>details</0>)"
+
+#: src/user_guide/Page.svelte
+msgid ""
+"3 October 2025 - allow small cells with service roads to be hidden\n"
+"(see <0>details</0>)"
+msgstr ""
+"3 October 2025 - allow small cells with service roads to be hidden\n"
+"(see <0>details</0>)"
+
+#: src/user_guide/Page.svelte
+msgid ""
+"13 October 2025 - fix for animated shortcuts when showing the LTN\n"
+"before edits"
+msgstr ""
+"13 October 2025 - fix for animated shortcuts when showing the LTN\n"
+"before edits"
+
+#: src/user_guide/Page.svelte
+msgid "16 March 2026 - fix for shortcuts when main roads have one-ways (see <0>details</0>)"
+msgstr "16 March 2026 - fix for shortcuts when main roads have one-ways (see <0>details</0>)"
+
+#: src/user_guide/Page.svelte
+msgid "Credits"
+msgstr "Credits"
+
+#: src/user_guide/Page.svelte
+msgid "Table of Contents"
+msgstr "Table of Contents"
+
+#: src/context/ContextualLayers.svelte
+msgid "Speed units"
+msgstr "Speed units"
 
 #: src/context/ContextualLayers.svelte
 msgid "Imperial (mph) <0/> Metric (km/h)"
 msgstr "Imperial (mph) <0/> Metric (km/h)"
-
-#. placeholder {0}: $useMetricUnits ? "km/h" : "mph"
-#: src/edit/NeighbourhoodMode.svelte
-msgid "Speed limit ({0})"
-msgstr "Speed limit ({0})"
-
-#. placeholder {0}: props.shortcuts
-#. placeholder {1}: props.name ?? "unnamed road"
-#. placeholder {2}: printSpeed(props.speed_mph)
-#. placeholder {0}: props.shortcuts
-#. placeholder {1}: props.name ?? "unnamed road"
-#. placeholder {2}: printSpeed(props.speed_mph)
-#: src/edit/NeighbourhoodMode.svelte
-#: src/edit/ShowBeforeEdits.svelte
-msgid "{0} shortcuts through {1} ({2})"
-msgstr "{0} shortcuts through {1} ({2})"
-
-#. placeholder {0}: props.name ?? "unnamed road"
-#. placeholder {1}: printSpeed(props.speed_mph)
-#. placeholder {0}: props.name ?? "unnamed road"
-#. placeholder {1}: printSpeed(props.speed_mph)
-#: src/edit/NeighbourhoodMode.svelte
-#: src/edit/ShowBeforeEdits.svelte
-msgid "Main road: {0} ({1})"
-msgstr "Main road: {0} ({1})"
 
 #: src/common/LanguagePicker.svelte
 msgid "<0/> Language"
@@ -2975,31 +2993,3 @@ msgstr "Français"
 #: src/common/LanguagePicker.svelte
 msgid "Magyar"
 msgstr "Magyar"
-
-#: src/context/ContextualLayers.svelte
-msgid "Speed units"
-msgstr "Speed units"
-
-#: src/edit/NeighbourhoodMode.svelte
-msgid "<0/> Hide small cells<1>3</1>"
-msgstr "<0/> Hide small cells<1>3</1>"
-
-#: src/AddNeighbourhoodMode.svelte
-msgid "Empty so far. Click a coloured area to get started."
-msgstr "Empty so far. Click a coloured area to get started."
-
-#: src/user_guide/Page.svelte
-msgid ""
-"3 October 2025 - allow small cells with service roads to be hidden\n"
-"(see <0>details</0>)"
-msgstr ""
-"3 October 2025 - allow small cells with service roads to be hidden\n"
-"(see <0>details</0>)"
-
-#: src/user_guide/Page.svelte
-msgid ""
-"13 October 2025 - fix for animated shortcuts when showing the LTN\n"
-"before edits"
-msgstr ""
-"13 October 2025 - fix for animated shortcuts when showing the LTN\n"
-"before edits"

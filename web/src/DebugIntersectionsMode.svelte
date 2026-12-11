@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { emptyGeojson } from "abstreet-svelte-utils/map";
+  import { SplitComponent } from "abstreet-svelte-utils/top_bar_layout";
   import {
     CircleLayer,
     FillLayer,
@@ -6,8 +8,6 @@
     LineLayer,
     type LayerClickInfo,
   } from "svelte-maplibre";
-  import { emptyGeojson } from "svelte-utils/map";
-  import { SplitComponent } from "svelte-utils/top_bar_layout";
   import BackButton from "./BackButton.svelte";
   import { layerId, ModeLink, pageTitle, PrevNext } from "./common";
   import { backend, mode } from "./stores";

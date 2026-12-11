@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { emptyGeojson } from "abstreet-svelte-utils/map";
   import type { Feature, FeatureCollection, Polygon } from "geojson";
   import type { Map, MapMouseEvent } from "maplibre-gl";
   import { RouteTool } from "route-snapper-ts";
@@ -12,7 +13,6 @@
     Popup,
     type MapMoveEvent,
   } from "svelte-maplibre";
-  import { emptyGeojson } from "svelte-utils/map";
   import { layerId } from "../";
   import { routeTool, type Waypoint } from "./stores";
 

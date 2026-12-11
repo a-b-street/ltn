@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { PropertiesTable } from "abstreet-svelte-utils";
+  import { SplitComponent } from "abstreet-svelte-utils/top_bar_layout";
   import type { FeatureCollection } from "geojson";
   import {
     CircleLayer,
@@ -9,8 +11,6 @@
     Popup,
     type LayerClickInfo,
   } from "svelte-maplibre";
-  import { PropertiesTable } from "svelte-utils";
-  import { SplitComponent } from "svelte-utils/top_bar_layout";
   import BackButton from "./BackButton.svelte";
   import {
     layerId,

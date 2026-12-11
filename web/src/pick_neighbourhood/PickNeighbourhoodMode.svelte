@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { emptyGeojson } from "abstreet-svelte-utils/map";
+  import { SplitComponent } from "abstreet-svelte-utils/top_bar_layout";
   import type { FeatureCollection, Polygon } from "geojson";
   import { CirclePlus, Pencil, Trash2 } from "lucide-svelte";
   import type {
@@ -13,8 +15,6 @@
     LineLayer,
     Popup,
   } from "svelte-maplibre";
-  import { emptyGeojson } from "svelte-utils/map";
-  import { SplitComponent } from "svelte-utils/top_bar_layout";
   import { layerId, Link, ModeLink, pageTitle, Style } from "../common";
   import { pickNeighbourhoodName } from "../common/pick_names";
   import { ModalFilterLayer } from "../layers";

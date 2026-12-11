@@ -1,9 +1,9 @@
 <script lang="ts">
   // This launches a modal when clicked. The user should put the modal contents
   // as the child snippet beneath this component.
+  import { Modal } from "abstreet-svelte-utils";
   import { CircleHelp } from "lucide-svelte";
   import type { Snippet } from "svelte";
-  import { Modal } from "svelte-utils";
 
   let show = $state(false);
   interface Props {

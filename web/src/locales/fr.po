@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-08-30T11:22:11.897Z\n"
-"PO-Revision-Date: 2025-10-13T14:55:28.469Z\n"
+"PO-Revision-Date: 2026-12-11T16:53:34.486Z\n"
 "Last-Translator: \n"
 "Language: fr\n"
 "Language-Team: \n"
@@ -2522,4 +2522,12 @@ msgstr ""
 msgid ""
 "13 October 2025 - fix for animated shortcuts when showing the LTN\n"
 "before edits"
+msgstr ""
+
+#: src/title/NewProjectMode.svelte
+msgid "Loading from a file isn't supported yet; import from Overpass instead"
+msgstr ""
+
+#: src/user_guide/Page.svelte
+msgid "16 March 2026 - fix for shortcuts when main roads have one-ways (see <0>details</0>)"
 msgstr ""

@@ -15,8 +15,17 @@
   import About from "./About.svelte";
   import ContextualLayers from "./context/ContextualLayers.svelte";
   import "@picocss/pico/css/pico.conditional.jade.min.css";
+  import { Modal } from "abstreet-svelte-utils";
+  import { Geocoder } from "abstreet-svelte-utils/map";
+  import {
+    Layout,
+    leftTarget,
+    mainTarget,
+    topTarget,
+  } from "abstreet-svelte-utils/top_bar_layout";
   import { CircleHelp, House } from "lucide-svelte";
-  import type { LngLatBoundsLike, Map } from "maplibre-gl";
+  import { setWorkerUrl, type LngLatBoundsLike, type Map } from "maplibre-gl";
+  import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
   import * as routeSnapperPkg from "route-snapper";
   import { onMount } from "svelte";
   import {
@@ -30,14 +39,6 @@
     NavigationControl,
     ScaleControl,
   } from "svelte-maplibre";
-  import { Modal } from "svelte-utils";
-  import { Geocoder } from "svelte-utils/map";
-  import {
-    Layout,
-    leftTarget,
-    mainTarget,
-    topTarget,
-  } from "svelte-utils/top_bar_layout";
   import * as backendPkg from "../../backend/pkg";
   import streetsMapStyleUrl from "../assets/map-styles/streets-v2-style.json?url";
   import AddNeighbourhoodMode from "./AddNeighbourhoodMode.svelte";
@@ -70,6 +71,8 @@
   import TitleMode from "./title/TitleMode.svelte";
   import ViewShortcutsMode from "./ViewShortcutsMode.svelte";
   import "tippy.js/dist/tippy.css";
+
+  setWorkerUrl(workerUrl);
 
   interface Props {
     appFocus: AppFocus;

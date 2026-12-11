@@ -37,14 +37,21 @@
     "@turf/distance": "^7.2.0",
     "@wuchale/svelte": "^0.15.0",
     "@wuchale/vite-plugin": "^0.14.6",
+    "abstreet-svelte-utils": "^0.0.10",
     "flag-icons": "^7.5.0",
     "lucide-svelte": "^0.544.0",
+    "maplibre-draw-polygon": "^0.0.2",
+    "maplibre-gl": "^6.22.0",
     "route-snapper": "^0.4.9",
     "route-snapper-ts": "^0.0.9",
-    "svelte-maplibre": "^1.2.1",
+    "svelte-maplibre": "^2.1.0",
     "svelte-toc": "^0.6.2",
-    "svelte-utils": "github:a-b-street/svelte-utils",
     "tippy.js": "^6.3.7",
     "wuchale": "^0.16.2"
+  },
+  "overrides": {
+    "route-snapper-ts": {
+      "maplibre-gl": "$maplibre-gl"
+    }
   }
 }

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Modal } from "svelte-utils";
+  import { Modal } from "abstreet-svelte-utils";
   import { ModalFilterType } from "../common/ModalFilterType";
   import { currentFilterType } from "../stores";
 
