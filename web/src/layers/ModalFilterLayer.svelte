@@ -1,8 +1,8 @@
 <script lang="ts">
+  import { emptyGeojson } from "abstreet-svelte-utils/map";
   import type { FeatureCollection } from "geojson";
   import type { Snippet } from "svelte";
   import { GeoJSON, SymbolLayer, type LayerClickInfo } from "svelte-maplibre";
-  import { emptyGeojson } from "svelte-utils/map";
   import { layerId } from "../common";
   import {
     backend,

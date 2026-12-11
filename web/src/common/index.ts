@@ -1,8 +1,8 @@
+import { downloadGeneratedFile } from "abstreet-svelte-utils";
 import type {
   DataDrivenPropertyValueSpecification,
   ExpressionSpecification,
 } from "maplibre-gl";
-import { downloadGeneratedFile } from "svelte-utils";
 import { get } from "svelte/store";
 import tippy from "tippy.js";
 import { appFocus, projectStorage } from "../stores";

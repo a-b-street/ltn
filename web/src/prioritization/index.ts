@@ -1,5 +1,5 @@
+import { makeRamp } from "abstreet-svelte-utils/map";
 import { type DataDrivenPropertyValueSpecification } from "maplibre-gl";
-import { makeRamp } from "svelte-utils/map";
 import {
   areaColorScale,
   areaLimits,

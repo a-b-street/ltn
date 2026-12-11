@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { QualitativeLegend } from "abstreet-svelte-utils";
+  import { makeRamp } from "abstreet-svelte-utils/map";
   import type { ExpressionSpecification } from "maplibre-gl";
   import {
     CircleLayer,
@@ -7,8 +9,6 @@
     VectorTileSource,
     type LayerClickInfo,
   } from "svelte-maplibre";
-  import { QualitativeLegend } from "svelte-utils";
-  import { makeRamp } from "svelte-utils/map";
   import { ContextLayerButton, layerId } from "../common";
   import { assetUrl } from "../stores";
 

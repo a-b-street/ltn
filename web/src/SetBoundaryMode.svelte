@@ -1,7 +1,7 @@
 <script lang="ts">
+  import { SplitComponent } from "abstreet-svelte-utils/top_bar_layout";
   import type { Feature, Polygon } from "geojson";
   import type { AreaProps } from "route-snapper-ts";
-  import { SplitComponent } from "svelte-utils/top_bar_layout";
   import BackButton from "./BackButton.svelte";
   import { ModeLink, pageTitle } from "./common";
   import AreaControls from "./common/draw_area/AreaControls.svelte";

@@ -1,9 +1,9 @@
 <script lang="ts">
+  import { OsmLoader } from "abstreet-svelte-utils/osm";
+  import { SplitComponent } from "abstreet-svelte-utils/top_bar_layout";
   import type { Feature, Polygon } from "geojson";
   import { PolygonToolLayer } from "maplibre-draw-polygon";
   import { onMount } from "svelte";
-  import { OverpassSelector } from "svelte-utils/overpass";
-  import { SplitComponent } from "svelte-utils/top_bar_layout";
   import { Loading, ModeLink, pageTitle, safeFetch } from "../common";
   import {
     appFocus,
@@ -32,13 +32,24 @@
     exampleAreas = await resp.json();
   });
 
-  async function gotXml(xml: string, boundary: Feature<Polygon>) {
+  async function onload(
+    osmInput: Uint8Array,
+    boundary: Feature<Polygon> | null,
+  ) {
+    if (!boundary) {
+      // The backend needs a study area boundary, and re-fetches OSM data from
+      // Overpass using it when a project is reopened
+      window.alert(
+        "Loading from a file isn't supported yet; import from Overpass instead",
+      );
+      return;
+    }
     loading = "Loading OSM";
     try {
       let studyAreaName = undefined;
       $backend = new Backend(
         undefined,
-        new TextEncoder().encode(xml),
+        osmInput,
         boundary,
         $appFocus,
         studyAreaName,
@@ -57,6 +68,11 @@
       window.alert(`Couldn't import from Overpass: ${err}`);
     }
     loading = "";
+  }
+
+  function onerror(msg: string) {
+    loading = "";
+    window.alert(msg);
   }
 
   export async function loadExample() {
@@ -118,11 +134,11 @@
       <i>or...</i>
 
       <div>
-        <OverpassSelector
+        <OsmLoader
           map={$map}
-          {gotXml}
+          {onload}
           onloading={(msg) => (loading = msg)}
-          onerror={(msg) => window.alert(msg)}
+          {onerror}
         />
       </div>
     {/if}

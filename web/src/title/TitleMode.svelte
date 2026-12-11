@@ -1,8 +1,8 @@
 <script lang="ts">
+  import { SplitComponent } from "abstreet-svelte-utils/top_bar_layout";
   import { Copy, FileDown, Pencil, Trash2 } from "lucide-svelte";
   import type { LngLatBoundsLike } from "maplibre-gl";
   import { untrack } from "svelte";
-  import { SplitComponent } from "svelte-utils/top_bar_layout";
   import cntBoundariesUrl from "../../assets/cnt_boundaries.geojson?url";
   import englandBoundariesUrl from "../../assets/england_boundaries.geojson?url";
   import {

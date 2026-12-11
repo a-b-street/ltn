@@ -1,4 +1,7 @@
 <script lang="ts">
+  import { SequentialLegend } from "abstreet-svelte-utils";
+  import { emptyGeojson, makeRamp } from "abstreet-svelte-utils/map";
+  import { SplitComponent } from "abstreet-svelte-utils/top_bar_layout";
   import type { Feature, FeatureCollection, MultiPolygon } from "geojson";
   import type {
     DataDrivenPropertyValueSpecification,
@@ -10,9 +13,6 @@
     hoverStateFilter,
     LineLayer,
   } from "svelte-maplibre";
-  import { SequentialLegend } from "svelte-utils";
-  import { emptyGeojson, makeRamp } from "svelte-utils/map";
-  import { SplitComponent } from "svelte-utils/top_bar_layout";
   import BackButton from "./BackButton.svelte";
   import { layerId, ModeLink, pageTitle } from "./common";
   import { demandColorScale } from "./common/colors";

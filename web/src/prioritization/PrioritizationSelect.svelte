@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { SequentialLegend } from "svelte-utils";
+  import { SequentialLegend } from "abstreet-svelte-utils";
   import {
     areaColorScale,
     areaLimits,

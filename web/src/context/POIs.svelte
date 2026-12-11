@@ -1,7 +1,7 @@
 <script lang="ts">
+  import { QualitativeLegend } from "abstreet-svelte-utils";
+  import { constructMatchExpression } from "abstreet-svelte-utils/map";
   import { CircleLayer, GeoJSON, Popup } from "svelte-maplibre";
-  import { QualitativeLegend } from "svelte-utils";
-  import { constructMatchExpression } from "svelte-utils/map";
   import { ContextLayerButton, layerId } from "../common";
   import { backend } from "../stores";
 

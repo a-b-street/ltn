@@ -1,8 +1,11 @@
+import { fetchWithProgress } from "abstreet-svelte-utils";
+import { emptyGeojson } from "abstreet-svelte-utils/map";
+import {
+  fetchOverpass,
+  overpassQueryForPolygon,
+} from "abstreet-svelte-utils/osm";
 import type { Feature, MultiPolygon, Polygon } from "geojson";
 import { RouteTool } from "route-snapper-ts";
-import { fetchWithProgress } from "svelte-utils";
-import { emptyGeojson } from "svelte-utils/map";
-import { overpassQueryForPolygon } from "svelte-utils/overpass";
 import { get, writable, type Writable } from "svelte/store";
 import { refreshLoadingScreen, safeFetch } from "../common";
 import { routeTool } from "../common/draw_area/stores";
@@ -100,7 +103,7 @@ async function getInputFiles(project: ProjectFeatureCollection): Promise<{
     let boundary = project.features.find(
       (f: Feature) => f.properties!.kind == "study_area_boundary",
     ) as Feature<Polygon | MultiPolygon>;
-    let resp = await safeFetch(overpassQueryForPolygon(boundary));
+    let resp = await fetchOverpass(overpassQueryForPolygon(boundary));
     // @ts-expect-error TODO The return types are probably wrong
     let osmBuffer = (await resp.arrayBuffer()) as Uint8Array<ArrayBufferLike>;
     return { osmBuffer, boundary };

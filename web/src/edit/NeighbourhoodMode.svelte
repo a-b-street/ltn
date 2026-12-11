@@ -1,4 +1,7 @@
 <script lang="ts">
+  import { SequentialLegend } from "abstreet-svelte-utils";
+  import { emptyGeojson } from "abstreet-svelte-utils/map";
+  import { SplitComponent } from "abstreet-svelte-utils/top_bar_layout";
   import type { Feature, FeatureCollection, LineString } from "geojson";
   import {
     Eraser,
@@ -19,9 +22,6 @@
     Popup,
     type LayerClickInfo,
   } from "svelte-maplibre";
-  import { SequentialLegend } from "svelte-utils";
-  import { emptyGeojson } from "svelte-utils/map";
-  import { SplitComponent } from "svelte-utils/top_bar_layout";
   import eraserCursorURL from "../../assets/cursors/eraser.svg?url";
   import paintbrushCursorURL from "../../assets/cursors/paintbrush.svg?url";
   import noLeftUrl from "../../assets/filters/no_left_turn.png?url";

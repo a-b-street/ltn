@@ -1,10 +1,10 @@
 <script lang="ts">
   import turfDistance from "@turf/distance";
+  import { emptyGeojson } from "abstreet-svelte-utils/map";
   import type { Feature, LineString } from "geojson";
   import type { Map, MapMouseEvent } from "maplibre-gl";
   import { onDestroy } from "svelte";
   import { GeoJSON, LineLayer } from "svelte-maplibre";
-  import { emptyGeojson } from "svelte-utils/map";
   import { layerId } from "../common";
 
   // TODO This component seems to have broken during the upgrade to svelte 5.

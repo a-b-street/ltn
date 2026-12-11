@@ -1,7 +1,7 @@
 <script lang="ts">
+  import { QualitativeLegend, SequentialLegend } from "abstreet-svelte-utils";
+  import { constructMatchExpression } from "abstreet-svelte-utils/map";
   import { LineLayer, VectorTileSource } from "svelte-maplibre";
-  import { QualitativeLegend, SequentialLegend } from "svelte-utils";
-  import { constructMatchExpression } from "svelte-utils/map";
   import { ContextLayerButton, layerId, roadLineWidth } from "../common";
   import { assetUrl } from "../stores";
   import RouteNetwork from "./RouteNetwork.svelte";

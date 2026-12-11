@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { emptyGeojson } from "abstreet-svelte-utils/map";
   import type { Feature, FeatureCollection, Geometry } from "geojson";
   import type { MapGeoJSONFeature } from "maplibre-gl";
   import type { Snippet } from "svelte";
@@ -8,7 +9,6 @@
     SymbolLayer,
     type LayerClickInfo,
   } from "svelte-maplibre";
-  import { emptyGeojson } from "svelte-utils/map";
   import { layerId } from "../common";
   import {
     backend,
@@ -41,16 +41,12 @@
           features: [
             {
               type: "Feature" as const,
-              geometry: JSON.parse(
-                hoveredIcon.properties!.from_geometry,
-              ) as Geometry,
+              geometry: hoveredIcon.properties!.from_geometry as Geometry,
               properties: {},
             },
             {
               type: "Feature" as const,
-              geometry: JSON.parse(
-                hoveredIcon.properties!.to_geometry,
-              ) as Geometry,
+              geometry: hoveredIcon.properties!.to_geometry as Geometry,
               properties: {},
             },
           ],

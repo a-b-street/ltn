@@ -1,8 +1,8 @@
 <script lang="ts">
+  import { SplitComponent } from "abstreet-svelte-utils/top_bar_layout";
   import type { Feature } from "geojson";
   import type { LngLat } from "maplibre-gl";
   import { GeoJSON, LineLayer, Popup } from "svelte-maplibre";
-  import { SplitComponent } from "svelte-utils/top_bar_layout";
   import BackButton from "./BackButton.svelte";
   import {
     DotMarker,

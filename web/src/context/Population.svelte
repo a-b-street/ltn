@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { SequentialLegend } from "abstreet-svelte-utils";
+  import { makeRamp } from "abstreet-svelte-utils/map";
   import {
     FillLayer,
     hoverStateFilter,
@@ -6,8 +8,6 @@
     Popup,
     VectorTileSource,
   } from "svelte-maplibre";
-  import { SequentialLegend } from "svelte-utils";
-  import { makeRamp } from "svelte-utils/map";
   import { ContextLayerButton, layerId, prettyPrintPercent } from "../common";
   import {
     bucketize,

@@ -1,5 +1,6 @@
 <script lang="ts">
   // TODO: This should be called "EditableRoadLayer" or something, because it optionally includes the Perimeter (requires changes to backend as well)
+  import { makeRamp } from "abstreet-svelte-utils/map";
   import type { Feature } from "geojson";
   import type {
     DataDrivenPropertyValueSpecification,
@@ -8,7 +9,6 @@
   } from "maplibre-gl";
   import { type Snippet } from "svelte";
   import { hoverStateFilter, LineLayer } from "svelte-maplibre";
-  import { makeRamp } from "svelte-utils/map";
   import { colorByCellColor } from ".";
   import { layerId, roadLineWidth } from "../common";
   import {

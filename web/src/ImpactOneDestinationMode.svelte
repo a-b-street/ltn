@@ -1,4 +1,9 @@
 <script lang="ts">
+  import {
+    constructMatchExpression,
+    emptyGeojson,
+  } from "abstreet-svelte-utils/map";
+  import { SplitComponent } from "abstreet-svelte-utils/top_bar_layout";
   import type { Feature } from "geojson";
   import {
     LngLat,
@@ -13,8 +18,6 @@
     MapEvents,
     Popup,
   } from "svelte-maplibre";
-  import { constructMatchExpression, emptyGeojson } from "svelte-utils/map";
-  import { SplitComponent } from "svelte-utils/top_bar_layout";
   import BackButton from "./BackButton.svelte";
   import {
     DotMarker,

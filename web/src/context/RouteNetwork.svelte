@@ -1,10 +1,10 @@
 <script lang="ts">
+  import { makeRamp } from "abstreet-svelte-utils/map";
   import type {
     DataDrivenPropertyValueSpecification,
     ExpressionSpecification,
   } from "maplibre-gl";
   import { LineLayer, Popup, VectorTileSource } from "svelte-maplibre";
-  import { makeRamp } from "svelte-utils/map";
   import { ContextLayerButton, layerId } from "../common";
   import { assetUrl } from "../stores";
 
